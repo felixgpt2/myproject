@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Exam Wishes PDF Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #f0f9ff, #e0f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+  <h2>💌 Exam Wishes PDF Generator</h2>
+  <input type="text" id="name" placeholder="Enter their name" />
+  <input type="text" id="subject" placeholder="Enter subject" />
+  <input type="date" id="date" />
+  <button onclick="generatePDF()">Generate Styled PDF</button>
+</div>
+
+<script>
+async function generatePDF() {
+  const name = document.getElementById("name").value.trim() || "Dear Student";
+  const subject = document.getElementById("subject").value.trim() || "your upcoming exams";
+  const date = document.getElementById("date").value ? 
+               new Date(document.getElementById("date").value).toLocaleDateString() : "soon";
+
+  const message = `${name},\n\n` +
+  `As you prepare for your ${subject} on ${date}, I want you to know how much faith I have in your abilities.\n` +
+  `You have studied, you have grown, and you have everything it takes to succeed.\n\n` +
+  `Take a deep breath, walk into that exam hall with confidence, and let your hard work shine.\n` +
+  `No matter the outcome, I am already proud of you.\n\n` +
+  `Wishing you the very best,\nFrom someone who believes in you ❤️`;
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  // Background color
+  doc.setFillColor(255, 245, 230); // soft peach
+  doc.rect(0, 0, 210, 297, "F");
+
+  // Border
+  doc.setDrawColor(255, 182, 193); // pink
+  doc.setLineWidth(5);
+  doc.rect(5, 5, 200, 287);
+
+  // Title
+  doc.setFont("Times", "Bold");
+  doc.setFontSize(22);
+  doc.setTextColor(60, 60, 60);
+  doc.text("💌 Good Luck in Your Exams!", 105, 25, { align: "center" });
+
+  // Main message
+  doc.setFont("Times", "Normal");
+  doc.setFontSize(14);
+  doc.setTextColor(40, 40, 40);
+  doc.text(message, 20, 50, { maxWidth: 170 });
+
+  // Quote at bottom
+  doc.setFontSize(12);
+  doc.setTextColor(100, 100, 100);
+  doc.text("“Believe you can and you're halfway there.” – Theodore Roosevelt", 105, 280, { align: "center" });
+
+  // Save file
+  doc.save(`${name.replace(/ /g, "_")}_exam_wish.pdf`);
+}
+</script>
+
+</body>
+</html>
